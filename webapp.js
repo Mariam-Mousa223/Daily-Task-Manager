@@ -8,8 +8,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const pendingEmpty = document.getElementById('pendingEmpty');
     const completedEmpty = document.getElementById('completedEmpty');
 
-    // تحميل المهام المخزنة من LocalStorage عند فتح الصفحة
-    let tasks = JSON.parse(localStorage.getItem('my_tasks')) || [];
+    // تحميل المهام المخزنة من LocalStorage عند فتح الصفحة (بشكل آمن)
+    let tasks = [];
+    try {
+        const saved = JSON.parse(localStorage.getItem('my_tasks'));
+        if (Array.isArray(saved)) tasks = saved;
+    } catch (e) {
+        tasks = [];
+    }
+
+    const formatDate = () =>
+        new Date().toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' });
 
     // إضافة مهمة جديدة
     todoForm.addEventListener('submit', (e) => {
@@ -17,22 +26,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const text = taskInput.value.trim();
         if (!text) return;
 
-        const newTask = {
+        tasks.push({
             id: Date.now(),
             text: text,
             completed: false,
-            createdAt: new Date().toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' }),
+            createdAt: formatDate(),
             completedAt: null
-        };
+        });
 
-        tasks.push(newTask);
         saveAndRender();
         taskInput.value = '';
     });
 
     // حفظ البيانات في التخزين المحلي وإعادة الرسم
     function saveAndRender() {
-        localStorage.setItem('my_tasks', JSON.stringify(tasks));
+        try {
+            localStorage.setItem('my_tasks', JSON.stringify(tasks));
+        } catch (e) {
+            // لو التخزين مش متاح التطبيق يفضل شغال بدون حفظ
+        }
         renderTasks();
     }
 
@@ -78,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // تحديث المؤشرات بالأرقام "X معلقة" و "Y مكتملة"
+        // تحديث العدادات
         pendingCount.textContent = `${pendingNum} Pending`;
         completedCount.textContent = `${completedNum} Completed`;
 
@@ -88,14 +100,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // تبديل حالة المهمة (مكتملة / معلقة)
-    window.toggleTask = function(id) {
+    window.toggleTask = function (id) {
         tasks = tasks.map(task => {
             if (task.id === id) {
                 const nextStatus = !task.completed;
                 return {
                     ...task,
                     completed: nextStatus,
-                    completedAt: nextStatus ? new Date().toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' }) : null
+                    completedAt: nextStatus ? formatDate() : null
                 };
             }
             return task;
@@ -103,8 +115,8 @@ document.addEventListener('DOMContentLoaded', () => {
         saveAndRender();
     };
 
-    // تعديل نص المهمة مباشرة
-    window.editTask = function(id) {
+    // تعديل نص المهمة
+    window.editTask = function (id) {
         const task = tasks.find(t => t.id === id);
         if (!task) return;
 
@@ -115,15 +127,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // حذف المهمة نهائياً من القائمتين
-    window.deleteTask = function(id) {
+    // حذف المهمة نهائياً
+    window.deleteTask = function (id) {
         tasks = tasks.filter(task => task.id !== id);
         saveAndRender();
     };
 
-    // تجنب الثغرات وإدخال نصوص HTML غير أمنة
+    // تجنب إدخال نصوص HTML غير آمنة
     function escapeHtml(str) {
-        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
     }
 
     // الرسم الأولي عند تشغيل التطبيق

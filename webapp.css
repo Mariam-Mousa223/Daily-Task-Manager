@@ -6,11 +6,14 @@
 }
 
 body {
-    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%); 
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+    background-attachment: fixed;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    min-height: 100dvh;
     padding: 20px;
     color: #f8fafc;
 }
@@ -37,37 +40,38 @@ h1 {
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(139, 92, 246, 0.9);
 }
 
+/* ===== Input ===== */
 .input-group {
     display: flex;
     padding: 14px 18px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 12px;
-    font-size: 0.95rem;
-    color: #ffffff;
     margin-bottom: 25px;
-    outline: none;
     width: 100%;
-    transition: all 0.3s ease;
     gap: 10px;
 }
 
 .input-group input {
     flex: 1;
+    min-width: 0;
     padding: 12px;
     background: #ffffff;
+    color: #0f172a;
     border: 1px solid #ccc;
     border-radius: 8px;
-    font-size: 0.95rem;
+    font-size: 1rem;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
+
 .input-group input::placeholder {
     color: #94a3b8;
 }
 
+/* كان بيخلّي الخلفية شفافة والكتابة سودا فمش بتبان */
 .input-group input:focus {
-    background: rgba(255, 255, 255, 0.1);
+    background: #ffffff;
     border-color: #8b5cf6;
     box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
 }
@@ -81,7 +85,7 @@ h1 {
     font-weight: bold;
     cursor: pointer;
     white-space: nowrap;
-    transition:all 0.3s ease;
+    transition: all 0.3s ease;
     box-shadow: 0 0 15px rgba(0, 136, 255, 0.8), 0 0 30px rgba(0, 136, 255, 0.4);
 }
 
@@ -90,6 +94,7 @@ h1 {
     box-shadow: 0 0 25px rgba(0, 136, 255, 1), 0 0 45px rgba(0, 136, 255, 0.7);
 }
 
+/* ===== Lists ===== */
 .list-section {
     margin-bottom: 28px;
 }
@@ -101,6 +106,7 @@ h1 {
     border-bottom: 2px solid #cbd5e1;
     padding-bottom: 10px;
     margin-bottom: 16px;
+    gap: 10px;
 }
 
 .list-header h2 {
@@ -118,6 +124,7 @@ h1 {
     font-size: 0.8rem;
     font-weight: 600;
     border: 1px solid rgba(255, 255, 255, 0.1);
+    white-space: nowrap;
 }
 
 .badge-success {
@@ -131,9 +138,10 @@ h1 {
     list-style: none;
 }
 
+/* الكارت بقى زجاجي والكلام فاتح، عشان يبان مع الـ hover والأزرار */
 .task-item {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 14px;
     padding: 14px 16px;
     margin-bottom: 12px;
@@ -142,9 +150,10 @@ h1 {
     gap: 10px;
     transition: all 0.3s ease;
 }
+
 .task-item:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
     transform: translateX(4px);
 }
 
@@ -157,14 +166,14 @@ h1 {
 
 .task-text {
     font-size: 1rem;
-    color: #0f172a;
+    color: #f1f5f9;
     word-break: break-word;
     flex: 1;
 }
 
 .completed-text {
     text-decoration: line-through;
-    color: #64748b;
+    color: #94a3b8;
 }
 
 .task-actions {
@@ -180,45 +189,51 @@ h1 {
     cursor: pointer;
     font-weight: 600;
     transition: all 0.2s ease;
+    white-space: nowrap;
 }
 
-.btn-complete { 
-    background: rgba(34, 197, 94, 0.2); 
+.btn-complete {
+    background: rgba(34, 197, 94, 0.2);
     color: #4ade80;
     border: 1px solid rgba(34, 197, 94, 0.3);
 }
+
 .btn-complete:hover {
     background: #22c55e;
     color: white;
     box-shadow: 0 0 12px rgba(34, 197, 94, 0.5);
 }
+
 .btn-undo {
-    background: rgba(234, 179, 8, 0.2); 
+    background: rgba(234, 179, 8, 0.2);
     color: #facc15;
     border: 1px solid rgba(234, 179, 8, 0.3);
 }
+
 .btn-undo:hover {
     background: #eab308;
     color: white;
     box-shadow: 0 0 12px rgba(234, 179, 8, 0.5);
 }
-.btn-edit { 
+
+.btn-edit {
     background: rgba(59, 130, 246, 0.2);
     color: #60a5fa;
     border: 1px solid rgba(59, 130, 246, 0.3);
 }
+
 .btn-edit:hover {
     background: #3b82f6;
     color: white;
     box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
 }
-.btn-delete { background-color: #dc2626; color: white;
-}
+
 .btn-delete {
     background: rgba(239, 68, 68, 0.2);
     color: #f87171;
     border: 1px solid rgba(239, 68, 68, 0.3);
 }
+
 .btn-delete:hover {
     background: #ef4444;
     color: white;
@@ -228,7 +243,7 @@ h1 {
 .task-time {
     font-size: 0.75rem;
     color: #94a3b8;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     padding-top: 8px;
 }
 
@@ -239,29 +254,74 @@ h1 {
     padding: 16px 0;
 }
 
-
+/* اللينك بقى تحت الكارت بدل ما يكون ثابت وبيغطي المهام */
 .back-link {
-    position: fixed;
-    bottom: 20px;
-    left: 30px;
     display: inline-block;
+    margin-top: 22px;
     color: #4a9be8;
     text-decoration: none;
     font-weight: 600;
-    
 }
 
 .back-link:hover {
     text-decoration: underline;
 }
+
 .back-link::before {
-  content: "← "; 
-  margin-right: 6px; 
-  display: inline-block;
-  transition: transform 0.2s ease; 
+    content: "← ";
+    margin-right: 6px;
+    display: inline-block;
+    transition: transform 0.2s ease;
 }
 
-
 .back-link:hover::before {
-  transform: translateX(-4px); 
+    transform: translateX(-4px);
+}
+
+/* =====================================================
+   Responsive
+   ===================================================== */
+@media (max-width: 520px) {
+    body {
+        padding: 14px;
+        justify-content: flex-start;
+    }
+
+    .app-card {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 18px;
+    }
+
+    .input-group {
+        padding: 10px;
+    }
+
+    .btn-add {
+        padding: 12px 14px;
+    }
+
+    .list-header h2 {
+        font-size: 1.05rem;
+    }
+
+    /* النص فوق والأزرار تحته بعرض الكارت */
+    .task-main {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .task-actions {
+        flex-wrap: wrap;
+    }
+
+    .btn-sm {
+        flex: 1 1 0;
+        min-width: 90px;
+        padding: 10px 8px;
+    }
 }
